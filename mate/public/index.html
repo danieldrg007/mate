@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mate | Web educativa</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <script type="module" src="../src/main.js"></script>
+</head>
+<body>
+  <header class="header">
+    <h1>Mate</h1>
+    <nav>
+      <button class="tab-btn active" data-tab="practica">Práctica</button>
+      <button class="tab-btn" data-tab="examen">Examen</button>
+      <button class="tab-btn" data-tab="lecciones">Lecciones</button>
+      <button class="tab-btn" data-tab="estadisticas">Estadísticas</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-practica" class="tab active">
+      <div id="practice-body"></div>
+      <div class="toolbar">
+        <button id="btn-siguiente">Siguiente</button>
+        <button id="btn-ver-pista">Pista</button>
+        <button id="btn-ver-pasos">Pasos</button>
+        <button id="btn-ver-respuesta">Respuesta</button>
+      </div>
+    </section>
+
+    <section id="tab-examen" class="tab">
+      <div class="controls">
+        <label>Preguntas <input id="numq" type="number" min="1" value="10"></label>
+        <label>Tiempo (min) <input id="timer" type="number" min="0" value="0"></label>
+        <button id="btn-generar">Generar</button>
+        <button id="btn-entregar">Entregar</button>
+      </div>
+      <div id="exam-meta"></div>
+      <ol id="exam-list"></ol>
+      <div id="results" hidden></div>
+    </section>
+
+    <section id="tab-lecciones" class="tab">
+      <div id="lesson-gen"></div>
+    </section>
+
+    <section id="tab-estadisticas" class="tab">
+      <div id="stats"></div>
+    </section>
+  </main>
+</body>
+<!-- Configuración MathJax: acepta $...$ y $$...$$ -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$','$$'], ['\\[','\\]']],
+      processEscapes: true
+    },
+    options: {
+      skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+    }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+
+
+</html>
